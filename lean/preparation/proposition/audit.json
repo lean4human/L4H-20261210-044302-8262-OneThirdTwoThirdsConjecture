@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal binder covers empty and singleton carriers. Their comparability makes the following implication vacuous.",
+      "clause": "finite-poset-domain",
+      "conclusion": "The existence of a balanced pair is asserted within the very carrier chosen by the universal quantifier.",
+      "definitions": "Fintype supplies the finite carrier enumeration. PartialOrder supplies the reflexive, antisymmetric and transitive order.",
+      "dependencies": "Fintype.card does not impose any fixed size. Reindexing a finite poset preserves its order and extension counts.",
+      "hypotheses": "A finite carrier with a partial order is the ambient hypothesis in §1. The non-chain test applies to that same order.",
+      "nonvacuity": "Finite non-chains occur already on two elements, with equality as the only comparison in the partial order.",
+      "quantifiers": "The carrier and its finite and partial order structures are arbitrary. The target ranges over all such choices.",
+      "scope_and_credit": "Aires and Kahn state Conjecture 1.1 for finite posets in §1. The introduction also discusses a separate infinite version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflexivity rules out coincident witnesses. Posets with at most one element and all larger chains fail the antecedent.",
+      "clause": "non-chain-hypothesis",
+      "conclusion": "The implication asks for a balanced pair once some incomparable pair exists. The two pairs may differ.",
+      "definitions": "A chain has every two elements comparable. Failure of both weak inequalities expresses incomparability.",
+      "dependencies": "The equivalence with failure of total comparability uses classical logic and the reflexivity of the partial order.",
+      "hypotheses": "The conjunction uses the original partial order in both directions, which gives exactly the non-chain hypothesis.",
+      "nonvacuity": "The two elements of a two-element antichain satisfy both negated inequalities, so the antecedent is attainable.",
+      "quantifiers": "For a fixed poset, one existential pair certifies failure of total comparability and activates the implication.",
+      "scope_and_credit": "The non-chain condition is in Conjecture 1.1 on p. 1. Its formulation carries no minimum width beyond non-totality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty carrier admits its unique empty extension. For positive size every Lean rank is one less than the corresponding paper rank.",
+      "clause": "extension-set",
+      "conclusion": "Each eligible map appears exactly once. This gives the complete extension set used by the probability and balance.",
+      "definitions": "Bijective assigns each element a unique rank and exhausts the chain. Monotone preserves the poset’s weak comparisons.",
+      "dependencies": "Finite function enumeration and decidability of the filter are supplied by Mathlib and the local classical context.",
+      "hypotheses": "The domain is a finite partial order. Fin of its cardinality supplies the target chain with exactly the same size.",
+      "nonvacuity": "A finite poset admits such a bijection by repeatedly choosing a minimal remaining element and recording the successive ranks.",
+      "quantifiers": "The filter considers every map from the carrier to its full chain of ranks and checks both defining properties.",
+      "scope_and_credit": "The order-preserving-bijection convention is on p. 1 immediately before Conjecture 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A comparable ordered pair is ranked in the same direction in every extension, so its directional probabilities are zero and one.",
+      "clause": "uniform-directional-probability",
+      "conclusion": "The count ratio equals the probability that the first argument precedes the second in the sampled total order.",
+      "definitions": "The strict rank filter gives the numerator. The denominator counts the full extension set and the quotient is rational.",
+      "dependencies": "Fintype enumeration and the finite set filter keep all orders equally weighted. Casting the counts to ℚ preserves the exact ratio.",
+      "hypotheses": "The displayed probability uses distinct elements and a nonempty extension set. The target supplies distinctness for the witness.",
+      "nonvacuity": "Every finite poset admits a linear extension. Consequently the extension cardinality in the ratio is strictly positive.",
+      "quantifiers": "For each fixed pair, the event is evaluated on all extensions of the same fixed poset with equal weight.",
+      "scope_and_credit": "The introduction on p. 1 specifies the uniform member f or ς and the probability p(x ≺ y). The subscript P makes that poset explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A comparable distinct pair has balance zero. When both probabilities are one half, the minimum is one half.",
+      "clause": "pair-balance",
+      "conclusion": "A lower bound on this minimum requires the lower bound on each directional probability.",
+      "definitions": "The minimum is the probability of the less likely relative order and is symmetric in the element labels.",
+      "dependencies": "The definition uses the two values of precedesProbability and the usual minimum in the linear order on ℚ.",
+      "hypotheses": "Both directions use the same poset and uniform extension distribution. Distinctness is part of the final witness.",
+      "nonvacuity": "In the two-element antichain each relative order occurs once in two extensions, giving a positive balance.",
+      "quantifiers": "For every pair the two terms are obtained by evaluating the same directional function with its arguments exchanged.",
+      "scope_and_credit": "Aires and Kahn define δ with the pair subscript xy in the paragraph directly before Conjecture 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes equality at one third. In the three-element poset with a two-element chain and an isolated element the maximum is one third.",
+      "clause": "distinct-witness-and-threshold",
+      "conclusion": "A maximum of at least one third is equivalent to an attained pair balance of at least one third. The bound is weak in both sources.",
+      "definitions": "The paper maximizes the pair minimum over distinct elements. The Lean conjunct retains exactly this domain.",
+      "dependencies": "Finite maximum attainment identifies the paper’s aggregate with the witness. The rational lower bound is the exact fraction one third.",
+      "hypotheses": "The prior non-chain hypothesis supplies at least two elements and hence a nonempty finite set of distinct pairs.",
+      "nonvacuity": "The maximum is attained because the set of distinct pairs is finite and nonempty in a non-chain.",
+      "quantifiers": "For each eligible P the order of quantifiers is to choose a pair in P after fixing P and its order.",
+      "scope_and_credit": "This is Conjecture 1.1, equation (1) on p. 1. The strict threshold at width at least three is the separate guess on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints belong to the interval. Equal elements would break the complement argument and are excluded by the Lean conjunct.",
+      "clause": "complementary-orders-and-interval",
+      "conclusion": "The minimum of p and one minus p is at least one third exactly when both p and one minus p are at least one third. This yields the closed interval.",
+      "definitions": "Write p for the probability that x precedes y. The reverse event has probability one minus p.",
+      "dependencies": "The arguments use Function.Bijective, strict comparison on Fin, finite counts and the ordered field arithmetic of ℚ.",
+      "hypotheses": "Injectivity of each extension gives distinct ranks, and the linear order of the rank chain makes exactly one strict direction hold.",
+      "nonvacuity": "The probability calculation partitions a finite nonempty extension set, so its probabilities sum to one by cardinality.",
+      "quantifiers": "After fixing any two distinct elements, the decomposition into the two strict order events holds for every linear extension.",
+      "scope_and_credit": "The interval is an equivalent restatement of the pair balance derived from the definitions on p. 1. The frozen Lean obligation uses the minimum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af8fd9fd7ccf36709f984dfaa03fe25187d11edc82ac581f43f9d1c8489ac1f5",
+  "repository": "lean4human/L4H-20261210-044302-8262-OneThirdTwoThirdsConjecture",
+  "reviewer_operation": "site-review-yFwtlIhdR2Cjz59eY0-Gxi6Ijom5o_HrT8IWxOHT9xY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript supplies the arbitrary finite poset, the non-chain hypothesis, the full set of rank bijections, the uniform directional probabilities, the pair minimum and the two-element witness. The finite pair maximum in equation (1) is attained under the stated hypothesis, and the rank bijections make the two directional events complementary for distinct pairs. These identifications account for the entire obligation of Conjecture 1.1 and its equivalent closed interval in both languages.",
+  "source_digest": "edab3f211d37388a672aae3bd3169919e917d6ce9a00d8b709135f5431fe078d",
+  "target_id": "proposition"
+}

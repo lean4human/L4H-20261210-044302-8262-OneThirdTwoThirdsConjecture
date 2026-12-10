@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-044302-8262-OneThirdTwoThirdsConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that every finite partially ordered set $P$ that is not a chain has two distinct elements $x,y\\in P$ with\n\\[\n\\delta_{xy}\\ge \\frac{1}{3}.\n\\]\nEquivalently, $\\frac{1}{3}\\le p_P(x\\prec y)\\le\\frac{2}{3}$.",
+          "title": "The 1/3–2/3 Conjecture for finite posets",
+          "value": "A balanced comparison in the uniform set of orders consistent with the poset gives a way to reduce that set in either outcome. The conjectured bound is sharp, as seen in a three-element poset consisting of a two-element chain and an isolated element."
+        },
+        "zh": {
+          "statement": "证明对每个不是链的有限偏序集 $P$，都存在两个不同元素 $x,y\\in P$，使得\n\\[\n\\delta_{xy}\\ge \\frac{1}{3}.\n\\]\n等价地，$\\frac{1}{3}\\le p_P(x\\prec y)\\le\\frac{2}{3}$。",
+          "title": "有限偏序集的三分之一–三分之二猜想",
+          "value": "在所有与偏序相容的全序中选取一对足够平衡的元素作比较，无论比较结果如何，都能排除相当一部分候选全序。由一条两元素链和一个孤立元素构成的三元素偏序集说明三分之一的界不能提高。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Max Aires",
+          "Jeff Kahn"
+        ],
+        "locator": "§1, printed and PDF p. 1, Conjecture 1.1 and equation (1), with the preceding definitions of linear extensions and pair balance.",
+        "path": "README.md",
+        "prior_credit": "Aires and Kahn restate the conjecture and credit S. S. Kislitsyn (1968) with the first proposal, followed by Fredman (circa 1975) and Linial. Their introduction records the general lower bound $(5-\\sqrt{5})/10$ due to Brightwell, Felsner and Trotter and points to Linial's proof for width two in §12.",
+        "revision": "fa158568a6e75f7f73656bb1beb0c30b63165e7c",
+        "sha256": "edab3f211d37388a672aae3bd3169919e917d6ce9a00d8b709135f5431fe078d"
+      },
+      "state": "preparing",
+      "target_digest": "fec06fdc1f989787fc0cfb0dda065b438ecc1f7bfa9a30a50ca9abdf538204db"
+    }
+  }
 }

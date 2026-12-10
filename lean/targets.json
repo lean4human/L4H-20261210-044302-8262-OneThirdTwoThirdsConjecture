@@ -24,6 +24,30 @@
           "value": "在所有与偏序相容的全序中选取一对足够平衡的元素作比较，无论比较结果如何，都能排除相当一部分候选全序。由一条两元素链和一个孤立元素构成的三元素偏序集说明三分之一的界不能提高。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty poset and singleton posets satisfy total comparability and fall outside the antecedent. Any comparable distinct pair has balance zero. Equality at a directional probability of one third or two thirds is allowed.",
+        "correspondence": {
+          "conclusion": "There exist two distinct elements for which both directional probabilities are at least one third. This is equivalent to the closed interval condition for one directional probability because their sum is one.",
+          "correspondence": "Adding one to a value of Fin n identifies the Lean ranks with the paper’s one-based ranks while preserving every strict comparison. The finitely many balances attain their maximum on a non-chain, so a witness above the threshold expresses the same lower bound as equation (1).",
+          "definitions": "A linear extension is an order-preserving bijection to the n-element chain. For each ordered pair of distinct elements, count the bijections that rank the first lower, divide by the size of the full set, and take the minimum of the two directions.",
+          "hypotheses": "The carrier is arbitrary, finite and partially ordered. The existence of a pair satisfying neither weak inequality is exactly the hypothesis that the carrier is a non-chain. The target makes no additional structural assumptions on the poset.",
+          "reviewer": "site-review-yFwtlIhdR2Cjz59eY0-Gxi6Ijom5o_HrT8IWxOHT9xY",
+          "scope": "The obligation is the positive universal conjecture over finite non-chains. The strict improvement at width at least three, the large-width limits and the order-polytope variance conjecture have separate source locations and statements.",
+          "source_statement": "Aires and Kahn, arXiv:2509.11549v1, §1, printed and PDF p. 1, Conjecture 1.1 and (1), assert that the maximum balance over distinct pairs in each finite non-chain poset is at least one third."
+        },
+        "dependencies": "The target imports Mathlib for finite enumeration, the order on Fin, monotonicity, and rational arithmetic. Its mathematical correspondence uses finite linear extension existence, injectivity on distinct elements and attainment of a finite maximum.",
+        "domains": "The carrier ranges over finite types equipped with any partial order. The ranks are Fin of the carrier cardinality, the function space is finite, and all probabilities and thresholds are exact rationals.",
+        "evidence": {
+          "audit_sha256": "74ea5b0c9d39d546f35e5e589f77cec10ede7410ac10cb5f953ad16043c8ebba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af8fd9fd7ccf36709f984dfaa03fe25187d11edc82ac581f43f9d1c8489ac1f5"
+        },
+        "nonvacuity": "Every finite poset has a linear extension by repeatedly ranking a minimal remaining element. Hence the denominator is positive. The two-element antichain satisfies the antecedent and has balance one half.",
+        "preparer": "site-publication-fa158568a6e75f7f73656bb1beb0c30b63165e7c",
+        "reviewer": "site-review-yFwtlIhdR2Cjz59eY0-Gxi6Ijom5o_HrT8IWxOHT9xY",
+        "source_sha256": "edab3f211d37388a672aae3bd3169919e917d6ce9a00d8b709135f5431fe078d",
+        "target_digest": "fec06fdc1f989787fc0cfb0dda065b438ecc1f7bfa9a30a50ca9abdf538204db"
+      },
       "source": {
         "authors": [
           "Max Aires",
@@ -35,7 +59,7 @@
         "revision": "fa158568a6e75f7f73656bb1beb0c30b63165e7c",
         "sha256": "edab3f211d37388a672aae3bd3169919e917d6ce9a00d8b709135f5431fe078d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fec06fdc1f989787fc0cfb0dda065b438ecc1f7bfa9a30a50ca9abdf538204db"
     }
   }
